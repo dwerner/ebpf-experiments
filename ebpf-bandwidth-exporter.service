@@ -1,0 +1,17 @@
+[Unit]
+Description=eBPF Bandwidth Exporter
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/dan/ebpf-bandwidth-exporter
+ExecStart=/home/dan/ebpf-bandwidth-exporter/target/release/ebpf-bandwidth-exporter
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+Environment=RUST_LOG=info
+
+[Install]
+WantedBy=multi-user.target
